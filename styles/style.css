@@ -197,12 +197,15 @@ body {
 
 .about-heading {
     align-self: flex-end;
+    margin-block-end: auto;
     font-family: 'Prata', serif;
     font-size: 24px;
     font-weight: normal;
     color: #FFFFFF;
     letter-spacing: 2px;
 }
+
+.section.about > .cards { margin-block-end: auto; }
 
 .cards {
     display: grid;
