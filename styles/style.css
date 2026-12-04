@@ -8,7 +8,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top));
     scrollbar-width: thin;
     scrollbar-color: #8A906F #6B7155;
 }
@@ -17,6 +16,9 @@ body {
     font-family: 'Prata', serif;
     background-color: #6B7155;
     color: #FFFFFF;
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
     user-select: none;
     -webkit-user-select: none;
     -moz-user-select: none;
@@ -100,7 +102,18 @@ body {
 }
 
 .scroll-container {
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
     padding-top: calc(var(--header-height) + env(safe-area-inset-top));
+    scrollbar-width: none;
+}
+
+.scroll-container::-webkit-scrollbar {
+    display: none;
 }
 
 .section {
@@ -112,6 +125,7 @@ body {
     align-items: center;
     text-align: center;
     padding: clamp(40px, 7vh, 80px) var(--page-gutter);
+    scroll-snap-align: start;
 
     position: relative;
 }
@@ -244,8 +258,6 @@ body {
     opacity: 0;
     transition: opacity 0.4s ease;
 }
-
-html:has(.modal.open) { overflow: hidden; }
 
 .modal.open {
     pointer-events: auto;
@@ -391,11 +403,13 @@ input, textarea {
 .section.about { flex-direction: column; gap: clamp(32px, 6vh, 64px); }
 .hero-content, .section-content, .footer-grid > * { min-width: 0; overflow-wrap: anywhere; }
 a:focus-visible, button:focus-visible { outline: 2px solid #e8a2b6; outline-offset: 5px; }
+.scroll-container { scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top)); }
 .footer {
     position: relative;
     padding: 72px var(--page-gutter) calc(28px + env(safe-area-inset-bottom));
     background: #172d24;
     color: #d8dfd5;
+    scroll-snap-align: start;
 }
 .footer-grid {
     display: grid;
@@ -450,11 +464,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid #e8a2b6; outline-offs
     .card-title { font-size: 17px; }
     .modal-content { padding: 64px 24px 24px; }
 }
+@media (max-width: 600px), (max-height: 500px) {
+    .scroll-container { scroll-snap-type: none; }
+}
 @media (hover: none) {
     .card:hover { transform: none; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html, .scroll-container { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
