@@ -98,3 +98,57 @@ document.addEventListener('keydown', (e) => {
     motion.addEventListener('change', clearDrops);
     document.addEventListener('visibilitychange', () => { if (document.hidden) clearDrops(); });
 })();
+
+// Галерея персонажей
+(() => {
+    const section = document.getElementById('characters');
+    const toggle = section.querySelector('.characters-toggle');
+    const title = section.querySelector('.characters-title');
+    const intro = section.querySelector('.characters-intro');
+    const gallery = document.getElementById('character-gallery');
+    const characterCards = [...gallery.querySelectorAll('.character-card')];
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    let selectedCard = null;
+
+    toggle.addEventListener('click', async () => {
+        if (toggle.getAttribute('aria-expanded') === 'true') return;
+        toggle.setAttribute('aria-expanded', 'true');
+        if (!motion.matches) {
+            await intro.animate([{ opacity: 1 }, { opacity: 0 }], {
+                duration: 180, fill: 'forwards'
+            }).finished;
+        }
+        const start = title.getBoundingClientRect();
+        intro.hidden = true;
+        section.classList.add('is-revealed');
+        gallery.hidden = false;
+        if (motion.matches) return;
+        const end = title.getBoundingClientRect();
+        title.animate([
+            {
+                transform: `translate(${start.right - end.right}px, ${start.top - end.top}px) scale(${start.width / end.width})`,
+                transformOrigin: 'top right'
+            },
+            { transform: 'none', transformOrigin: 'top right' }
+        ], { duration: 560, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        gallery.animate([
+            { opacity: 0, transform: 'translateY(14px)' },
+            { opacity: 1, transform: 'none' }
+        ], { delay: 560, duration: 440, fill: 'backwards', easing: 'ease-out' });
+    });
+
+    characterCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const previousCard = selectedCard;
+            selectedCard = selectedCard === card ? null : card;
+            if (previousCard) {
+                previousCard.setAttribute('aria-expanded', 'false');
+                previousCard.querySelector('.character-details').hidden = true;
+            }
+            if (selectedCard) {
+                selectedCard.setAttribute('aria-expanded', 'true');
+                selectedCard.querySelector('.character-details').hidden = false;
+            }
+        });
+    });
+})();

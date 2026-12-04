@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>The GOD</title>
-    <link rel="stylesheet" href="styles/style.css?v=about-heading">
+    <link rel="stylesheet" href="styles/style.css?v=characters">
     <link href="https://fonts.googleapis.com/css2?family=Qwitcher+Grypen&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Prata&display=swap" rel="stylesheet">
 </head>
@@ -51,12 +51,69 @@
 </section>
 
         <!-- СЕКЦИЯ 3: ПЕРСОНАЖИ -->
-        <section class="section characters" id="characters">
-            <div class="section-content">
-                <h2 class="section-title">Персонажи</h2>
-                <p class="section-text">
-                    Герои, которых вы встретите в этом мире, — каждый со своей судьбой.
-                </p>
+        <section class="section characters" id="characters" aria-labelledby="characters-title">
+            <h2 class="section-title characters-title" id="characters-title">
+                <button class="characters-toggle" type="button" aria-expanded="false" aria-controls="character-gallery">Персонажи</button>
+            </h2>
+            <p class="section-text characters-intro">
+                Герои, которых вы встретите в этом мире, — каждый со своей судьбой.
+            </p>
+            <div class="character-gallery" id="character-gallery" hidden>
+                <h3>Главные герои</h3>
+                <div class="character-cards">
+                    <button class="character-card" type="button" aria-expanded="false" aria-controls="character-mira" aria-labelledby="name-mira">
+                        <span class="character-portrait">
+                            <img src="images/characters/mira.webp" width="627" height="627" alt="" decoding="async">
+                            <span class="character-caption">
+                                <span class="character-name" id="name-mira">Мира</span>
+                                <span class="character-role">Следопытка</span>
+                            </span>
+                        </span>
+                        <span class="character-details" id="character-mira" hidden>
+                            <span>Мира различает тропы, которые видны только после дождя. Она ищет дорогу к деревне, исчезнувшей с карт Мира Грёз.</span>
+                            <span>Её фонарь вспыхивает, когда рядом кто-то сбился с пути.</span>
+                        </span>
+                    </button>
+                    <button class="character-card" type="button" aria-expanded="false" aria-controls="character-elian" aria-labelledby="name-elian">
+                        <span class="character-portrait">
+                            <img src="images/characters/elian.webp" width="627" height="627" alt="" decoding="async">
+                            <span class="character-caption">
+                                <span class="character-name" id="name-elian">Элиан</span>
+                                <span class="character-role">Хранитель архива</span>
+                            </span>
+                        </span>
+                        <span class="character-details" id="character-elian" hidden>
+                            <span>Элиан переписывает сны, пока их ещё помнят. Однажды в архив попала история о событии, которое ещё не случилось.</span>
+                            <span>Теперь он ищет того, кто видел этот сон.</span>
+                        </span>
+                    </button>
+                    <button class="character-card" type="button" aria-expanded="false" aria-controls="character-nara" aria-labelledby="name-nara">
+                        <span class="character-portrait">
+                            <img src="images/characters/nara.webp" width="627" height="627" alt="" decoding="async">
+                            <span class="character-caption">
+                                <span class="character-name" id="name-nara">Нара</span>
+                                <span class="character-role">Травница</span>
+                            </span>
+                        </span>
+                        <span class="character-details" id="character-nara" hidden>
+                            <span>Нара выращивает цветы, которые распускаются при свете луны. Из их лепестков она готовит настои от бессонницы и тяжёлых воспоминаний.</span>
+                            <span>За помощь она просит только одну правдивую историю.</span>
+                        </span>
+                    </button>
+                    <button class="character-card" type="button" aria-expanded="false" aria-controls="character-rowan" aria-labelledby="name-rowan">
+                        <span class="character-portrait">
+                            <img src="images/characters/rowan.webp" width="627" height="627" alt="" decoding="async">
+                            <span class="character-caption">
+                                <span class="character-name" id="name-rowan">Рован</span>
+                                <span class="character-role">Страж руин</span>
+                            </span>
+                        </span>
+                        <span class="character-details" id="character-rowan" hidden>
+                            <span>Рован охраняет мост к заброшенному городу. Он знает, что за воротами живут эхо тех, кто когда-то пересёк мост.</span>
+                            <span>По ночам он всё ещё слышит голос своего брата.</span>
+                        </span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -101,6 +158,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=rain-click-2"></script>
+    <script src="script.js?v=characters"></script>
 </body>
 </html>
